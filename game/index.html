@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MIRRORVALE: THE SOLSTICE ENGINE</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>if (location.search.includes('shot=')) document.documentElement.classList.add('shot-mode');</script>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Subtle top-left crest -->
+  <header id="brand-crest">
+    <div class="crest-emblem">&#9728;</div>
+    <div class="crest-text">
+      <div class="crest-title">MIRRORVALE</div>
+      <div class="crest-sub">THE SOLSTICE ENGINE</div>
+    </div>
+  </header>
+
+  <!-- Top-center compass bar -->
+  <div id="compass-bar">
+    <div id="compass-track"></div>
+    <div id="compass-caret"></div>
+  </div>
+
+  <!-- Top-right brass circular topographic minimap -->
+  <aside id="minimap-wrap">
+    <div class="minimap-ring">
+      <canvas id="minimap-canvas" width="164" height="164"></canvas>
+    </div>
+    <div class="minimap-meta">
+      <span id="time-pill">08:20 · GOLDEN MORNING</span>
+      <span id="mode-pill">ON FOOT</span>
+    </div>
+  </aside>
+
+  <!-- Compact bottom-left Active Expedition card -->
+  <section id="expedition-card">
+    <div class="card-kicker">ACTIVE EXPEDITION</div>
+    <div id="task-title" class="card-title">Thaw Glacial Gorge</div>
+    <div id="task-detail" class="card-detail">Rotate Heliostat I toward the ice barrier.</div>
+    <div id="task-count" class="card-count">0/4 TOWERS · 3/10 LANDMARKS</div>
+  </section>
+
+  <!-- Bottom-center rover speed telemetry (shown while driving) -->
+  <div id="rover-telemetry" class="hidden">
+    <span id="rover-speed">78 KM/H</span>
+    <span class="tele-sep">·</span>
+    <span id="rover-turbo">SUN-TURBO</span>
+  </div>
+
+  <!-- Bottom-right concise key strip -->
+  <div id="key-hints">
+    <span><kbd>WASD</kbd> Move</span>
+    <span><kbd>E</kbd> Rover</span>
+    <span><kbd>G</kbd> Glider</span>
+    <span><kbd>F</kbd> Mirror</span>
+    <span><kbd>T</kbd> Sun</span>
+    <span><kbd>M</kbd> Atlas</span>
+  </div>
+
+  <!-- Contextual action prompt -->
+  <div id="context-prompt" class="hidden"></div>
+
+  <!-- Alignment / discovery banner -->
+  <div id="milestone-banner" class="hidden"></div>
+
+  <!-- Brass Spyglass reticle -->
+  <div id="spyglass-overlay" class="hidden">
+    <div class="spy-ring"></div>
+    <div id="spyglass-label">SCANNING HORIZON…</div>
+  </div>
+
+  <!-- National-Geographic-grade Engraved Cartographer's Atlas -->
+  <div id="atlas-overlay" class="hidden">
+    <div class="atlas-frame">
+      <div class="atlas-map-col">
+        <div class="atlas-title-bar">
+          <span>VALE OF MIRRORVALE · TOPOGRAPHIC FOLIO (14m CONTOURS)</span>
+          <span class="atlas-hint">Click any landmark to plot route</span>
+        </div>
+        <canvas id="atlas-canvas" width="660" height="612"></canvas>
+      </div>
+      <aside class="atlas-journal">
+        <div class="journal-head">
+          <div>
+            <div class="journal-kicker">ROYAL SOLSTICE SURVEY</div>
+            <h2>Field Journal</h2>
+          </div>
+          <button id="atlas-close" type="button" title="Close Atlas (M)">&times;</button>
+        </div>
+
+        <div class="journal-section">
+          <div class="section-label">PLOTTED ROUTE</div>
+          <div id="atlas-route-text" class="route-name">Great Astrolabe Citadel · Solstice Peaks</div>
+          <canvas id="profile-canvas" width="290" height="92"></canvas>
+        </div>
+
+        <div class="journal-section">
+          <div class="section-label">SURVEY PROGRESS</div>
+          <div id="atlas-stats" class="stats-grid"></div>
+        </div>
+
+        <div class="journal-section grow">
+          <div class="section-label">BRONZE HELIOSTAT MIRRORS</div>
+          <div id="atlas-towers-list" class="towers-list"></div>
+        </div>
+
+        <div class="atlas-legend">
+          <span><i class="leg-beam"></i> Sunbeam</span>
+          <span><i class="leg-route"></i> Route</span>
+          <span><i class="leg-caravan"></i> Caravan</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Clean dismissible landing title screen -->
+  <div id="landing">
+    <div class="landing-card">
+      <div class="landing-kicker">FOUR-BIOME OPEN WORLD</div>
+      <h1>MIRRORVALE</h1>
+      <div class="landing-sub">THE SOLSTICE ENGINE</div>
+      <p>Rotate four colossal bronze sun-mirrors to thaw glacial gorges, ignite the Golden Crystal Sky-Bridge, and guide the valley caravan across land, rover, and wing-glider.</p>
+      <button id="play-btn" type="button">PLAY SOLSTICE ENGINE</button>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
